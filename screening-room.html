@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Screening Room — Ambrose Video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1626; --ink-2:#182138; --ivory:#F6F1E7; --ivory-dim:#CBC4B4;
+    --gold:#E8B85C; --gold-deep:#C7943A; --crimson:#B6433B;
+    --line:rgba(246,241,231,.14); --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--ivory);font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(15,22,38,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 5vw;gap:2rem;flex-wrap:wrap}
+  .brand{display:flex;align-items:baseline;gap:.6rem}
+  .brand .name{font-family:'Fraunces',serif;font-weight:700;font-size:1.45rem}
+  .brand .est{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  nav.primary{display:flex;gap:1.8rem;font-size:.9rem;font-weight:500}
+  nav.primary a{padding:.35rem 0;border-bottom:2px solid transparent}
+  nav.primary a:hover,nav.primary a[aria-current]{border-bottom-color:var(--gold)}
+  .cta-nav{background:var(--gold);color:var(--ink);font-weight:600;padding:.55rem 1.1rem;border-radius:999px;font-size:.88rem}
+  .cta-nav:hover{background:#F2C977}
+
+  .page-head{padding:3.5rem 5vw 1.5rem;background:radial-gradient(ellipse 70% 70% at 50% -20%, rgba(232,184,92,.14), transparent 60%)}
+  .page-head .eyebrow{font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem}
+  .page-head h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.1}
+  .page-head p{margin-top:.9rem;max-width:60ch;color:var(--ivory-dim)}
+
+  /* toolbar */
+  .toolbar{padding:1.4rem 5vw .4rem;display:flex;flex-direction:column;gap:1rem}
+  .search-row{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  .search{
+    flex:1;min-width:240px;max-width:480px;
+    background:var(--ink-2);border:1px solid var(--line);border-radius:999px;
+    padding:.7rem 1.3rem;color:var(--ivory);font-family:inherit;font-size:.95rem;
+  }
+  .search::placeholder{color:var(--ivory-dim)}
+  .count{font-size:.85rem;color:var(--ivory-dim)}
+  .chips{display:flex;gap:.5rem;flex-wrap:wrap}
+  .chip{
+    background:transparent;border:1px solid var(--line);color:var(--ivory-dim);
+    border-radius:999px;padding:.42rem .95rem;font-size:.8rem;font-weight:600;
+    font-family:inherit;cursor:pointer;transition:all .15s ease;
+  }
+  .chip:hover{border-color:var(--gold);color:var(--gold)}
+  .chip.active{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+  /* grid */
+  .catalog{padding:1.6rem 5vw 3rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.4rem}
+  .card{
+    background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .18s ease,border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(232,184,92,.5)}
+  .poster{height:150px;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+  .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .poster .initials{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-size:3rem;font-weight:700;color:rgba(246,241,231,.22);
+  }
+  .badges-row{position:absolute;top:.7rem;left:.7rem;display:flex;gap:.4rem;z-index:2}
+  .pill{font-size:.62rem;font-weight:700;letter-spacing:.1em;padding:.22rem .55rem;border-radius:999px;text-transform:uppercase}
+  .pill.new{background:var(--crimson);color:var(--ivory)}
+  .pill.hd{background:rgba(5,7,13,.65);color:var(--gold);border:1px solid var(--gold)}
+  .card .body{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .card .tag{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);font-weight:700}
+  .card h3{font-family:'Fraunces',serif;font-size:1.08rem;font-weight:600;line-height:1.3}
+  .card .meta{font-size:.78rem;color:var(--ivory-dim)}
+  .card p.desc{font-size:.86rem;color:var(--ivory-dim);flex:1}
+  .card .actions{display:flex;gap:.6rem;margin-top:.5rem}
+  .buy,.quote{
+    flex:1;text-align:center;font-size:.82rem;font-weight:600;padding:.55rem .6rem;
+    border-radius:999px;cursor:pointer;font-family:inherit;transition:all .15s ease;
+  }
+  .buy{background:var(--gold);color:var(--ink);border:none}
+  .buy:hover{background:#F2C977}
+  .quote{background:transparent;color:var(--ivory);border:1px solid var(--line)}
+  .quote:hover{border-color:var(--gold);color:var(--gold)}
+  .empty{grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--ivory-dim)}
+  .empty strong{color:var(--ivory)}
+
+  /* quote band */
+  .band{background:var(--ivory);color:var(--ink);border-radius:24px;margin:1rem 5vw 3rem;padding:2.8rem 4vw}
+  .band h2{font-family:'Fraunces',serif;font-size:clamp(1.4rem,2.4vw,2rem);font-weight:600}
+  .band p{max-width:62ch;margin-top:.7rem;color:#3D4252}
+  .band form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.6rem}
+  .band label{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+  .band input,.band textarea{
+    width:100%;border:1.5px solid #B9B2A2;border-radius:10px;padding:.7rem .9rem;
+    font-family:inherit;font-size:.92rem;background:#FFFDF8;color:var(--ink);
+  }
+  .band textarea{grid-column:1/-1;min-height:90px;resize:vertical}
+  .band .submit{
+    grid-column:1/-1;justify-self:start;
+    background:var(--ink);color:var(--ivory);border:none;border-radius:999px;
+    padding:.85rem 1.8rem;font-weight:600;font-size:.95rem;cursor:pointer;font-family:inherit;
+  }
+  .band .submit:hover{background:#202B47}
+  .band .note{grid-column:1/-1;font-size:.8rem;color:#6A6F80}
+
+  footer{border-top:1px solid var(--line);padding:2rem 5vw;font-size:.82rem;color:var(--ivory-dim);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  footer a:hover{color:var(--gold)}
+
+  /* toast */
+  .toast{
+    position:fixed;bottom:1.4rem;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--gold);color:var(--ink);font-weight:600;font-size:.88rem;
+    padding:.8rem 1.4rem;border-radius:999px;opacity:0;pointer-events:none;
+    transition:all .25s ease;z-index:99;max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion: reduce){.card,.chip,.buy,.quote,.toast{transition:none!important}}
+  @media (max-width:680px){nav.primary{display:none}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html"><span class="name">Ambrose Video</span><span class="est">Publishing</span></a>
+    <nav class="primary" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="screening-room.html" aria-current="page">Screening Room</a>
+      <a href="#">Institutional Access</a>
+      <a href="#">About</a>
+      <a href="#quote">Support</a>
+    </nav>
+    <a class="cta-nav" href="#quote">Request a quote</a>
+  </div>
+</header>
+
+<div class="page-head">
+  <p class="eyebrow">The catalog</p>
+  <h1>Screening Room</h1>
+  <p>Documentary series and programs for universities, libraries, schools, and broadcast — all closed-captioned, most in HD, with free educator guides and full-length previews available on request.</p>
+</div>
+
+<div class="toolbar">
+  <div class="search-row">
+    <input class="search" id="search" type="search" placeholder="Search titles, topics, descriptions…" aria-label="Search the catalog">
+    <span class="count" id="count"></span>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+</div>
+
+<main class="catalog" id="catalog" aria-live="polite"></main>
+
+<section class="band" id="quote">
+  <h2>Institutional &amp; broadcast licensing</h2>
+  <p>Most of our customers — universities, libraries, school districts, and broadcasters — order by purchase order and invoice. Tell us which titles you're interested in and we'll send pricing, full-length previews, and a formal quote.</p>
+  <form onsubmit="event.preventDefault(); showToast('Demo form — in production this sends to customerservice@ambrosevideo.com');">
+    <div><label for="f-name">Name</label><input id="f-name" required></div>
+    <div><label for="f-inst">Institution</label><input id="f-inst" required></div>
+    <div><label for="f-email">Email</label><input id="f-email" type="email" required></div>
+    <div style="grid-column:1/-1"><label for="f-titles">Titles of interest</label><textarea id="f-titles" placeholder="e.g. The Genius of African-American Music; Human Geography series"></textarea></div>
+    <button class="submit" type="submit">Request quote &amp; previews</button>
+    <p class="note">Or call (913) 258-8597 · customerservice@ambrosevideo.com</p>
+  </form>
+</section>
+
+<footer>
+  <span>Ambrose Video Publishing © All rights reserved.</span>
+  <span><a href="#">Terms</a> · <a href="#">Permissions</a> · <a href="#">Pricing</a> · <a href="#">Privacy</a></span>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const IMG = "https://www.ambrosevideo.com/images/mod_jm_articles_category/mod216/intro_r_270x180/";
+const T = [
+ // Music & Dance
+ {t:"The Genius of African-American Music", c:"Music & Dance", m:"6 × 29 min", hd:1, nw:1, img:IMG+"AAM.jpg", d:"Six musical genres born of struggle and triumph — spirituals, blues, jazz, soul, rap, and Afrofuturism — told through scholars and performances."},
+ {t:"The Genius of African-American Dance", c:"Music & Dance", m:"5 × 29 min", hd:1, nw:1, img:IMG+"AAD.jpg", d:"Dance innovations of former enslaved people, from the Cakewalk and Charleston through Swing, Breakdancing, and Afrofuturism."},
+ {t:"The Genius of Latine Dance", c:"Music & Dance", m:"5 × 29 min", hd:1, nw:1, img:IMG+"LAD.jpg", d:"Five centuries of Latine dance culture — its African and indigenous roots, beloved social dances, and its modern global stage."},
+ {t:"The Genius of European Ethnic Dance in America", c:"Music & Dance", m:"5 × 29 min", hd:1, nw:1, img:IMG+"EED.jpg", d:"400 years of waltzes, polkas, and American originals like country-western, and how they forged identity and community."},
+ // Technology & Business
+ {t:"From Computers to Artificial Intelligence: A History", c:"Technology & Business", m:"7 × 29 min", hd:1, d:"The 80-year digital revolution in 52 standalone segments — computers, the internet, smartphones, AI, and the people behind them."},
+ {t:"American Entrepreneurial Genius", c:"Technology & Business", m:"14 programs · 6:26 hrs", hd:1, d:"75 stories of 100+ American entrepreneurs and inventors, from Eli Whitney and Edison to Buffett, Winfrey, and Musk."},
+ {t:"Fracking: America's Energy Revolution", c:"Technology & Business", m:"2 × 28 min", hd:1, d:"The history, science, and economics of the shale boom, with 3D graphics and expert interviews."},
+ // Science & Health
+ {t:"Diabetes: Nutrition and Sugar", c:"Science & Health", m:"30 min", hd:1, d:"The post-war rise of type II diabetes, its causes and consequences, and emerging nutrition-based approaches."},
+ {t:"Alzheimer's: Insulin Resistance and Nutrition", c:"Science & Health", m:"30 min", hd:1, d:"A breakthrough understanding of Alzheimer's rooted in the same hormonal disorder behind obesity and diabetes."},
+ {t:"The Deadly Obesity Epidemic", c:"Science & Health", m:"90 min feature", hd:1, d:"How a food environment of sugar and processed food rewires hormones — challenging the old willpower model of obesity."},
+ {t:"Food and Agricultural Science", c:"Science & Health", m:"7 × 30 min", hd:1, d:"From planting and livestock to gene editing, agribusiness, food safety, and feeding the world sustainably."},
+ {t:"Behavioral Science", c:"Science & Health", m:"7 programs · 3:34 hrs", hd:1, d:"An overview of the science of human behavior — its founders, theories, and topics like memory, mental illness, and addiction."},
+ {t:"The Neuroscience of Addiction", c:"Science & Health", m:"5 programs · 2:25 hrs", hd:1, d:"How drugs of abuse hijack the brain, and how neuroscience breakthroughs are opening new paths to treatment."},
+ {t:"Neuroscience: Understanding the Brain", c:"Science & Health", m:"5 programs · 2:25 hrs", hd:1, d:"Science's last great frontier, with neuroscientists from MIT, Harvard, Johns Hopkins, and Washington University."},
+ {t:"Miracle of the Human Body", c:"Science & Health", m:"8 × 30 min", hd:1, d:"A tour of the body's major systems with state-of-the-art 3D animation, presented by Dr. Mark Reisman."},
+ // Careers
+ {t:"Career Decisions: Physical Therapy", c:"Careers", m:"25 min", hd:1, d:"A guide for prospective PT students — the profession's role, qualities that matter, and what PT school takes."},
+ {t:"Career Decisions: Nursing", c:"Careers", m:"31 min", hd:1, d:"What hospitals look for in nursing candidates, school choices, and a realistic picture of the path."},
+ {t:"Career Decisions: Nutrition/Dietetics", c:"Careers", m:"28 min", hd:1, d:"What it takes to become a nutritionist or dietitian, and their role on the modern medical team."},
+ // Literature
+ {t:"Great African American Authors", c:"Literature", m:"8 × 29 min", hd:1, d:"40+ brilliant Black writers from Phillis Wheatley to Toni Morrison and Rita Dove — a literary tradition risen against all odds."},
+ {t:"Great Poets of the World", c:"Literature", m:"8 programs", d:"50+ of the world's greatest poets — Shakespeare, Dante, Goethe, Neruda, Gibran — with scholarly interviews and dramatic readings."},
+ {t:"A History of Great Playwrights", c:"Literature", m:"5 × 29 min", hd:1, d:"From Sophocles to Stoppard, hosted by Ambrose Video founder William Ambrose."},
+ {t:"Great Authors of the British Isles", c:"Literature", m:"8 × 38 min", hd:1, d:"Beowulf to Harry Potter with host Jonathan Cake — location footage, reenactments, and dramatic monologues."},
+ {t:"Great American Authors: Since 1650", c:"Literature", m:"8 × 30 min", hd:1, d:"60+ of America's most-read authors, from the first colonists through Poe, Twain, Hemingway, and Morrison. Presented by Jane Kaczmarek."},
+ {t:"Great Irish Authors", c:"Literature", m:"3 × 29 min", hd:1, d:"Ireland's storytelling tradition — Wilde, Shaw, Beckett, Swift, Yeats, Joyce — shot on location in Ireland."},
+ // Film & Theater
+ {t:"Hollywood's Greatest Directors", c:"Film & Theater", m:"5 × 29 min", hd:1, d:"From the silent era to the modern age — how American directors built cinema into a global art form. Hosted by Erick Avari."},
+ {t:"The Great Directors: 21st Century Hollywood", c:"Film & Theater", m:"5 × 29 min", hd:1, d:"Blockbuster franchises, indie auteurs, immigrant filmmakers, documentary, and the second golden age of animation."},
+ // U.S. History & Civics
+ {t:"Ancient History", c:"World History", m:"11 × 30 min", hd:1, d:"Greece, Rome, the Incas, the Maya, the Anasazi, and Ancient Britain — civilizations seen in a new light. Hosted by Zay Harding."},
+ {t:"Radical Islam: A Historical Perspective", c:"World History", m:"2 programs · 1:09 hrs", hd:1, d:"1,400 years of history tracing the religion's founding and growth to the rise of modern radical movements."},
+ {t:"A History of Civil Rights in America", c:"U.S. History & Civics", m:"8 × 30 min", d:"From the Constitution and the 13th and 14th Amendments to Rosa Parks, Cesar Chavez, and Dr. King."},
+ {t:"A History of Equal Rights in America", c:"U.S. History & Civics", m:"8 × 30 min", d:"From property rights and suffrage to Title IX and the Disabilities Act — the ongoing fight for equal rights."},
+ {t:"First Amendment in the 21st Century", c:"U.S. History & Civics", m:"8 × 30 min", d:"Eight landmark free-speech cases, from Citizens United to internet filtering, hosted by scholar David L. Hudson, Jr."},
+ {t:"21st Century Turning Points in U.S. History", c:"U.S. History & Civics", m:"8 × 30 min", d:"9/11, Katrina, the financial crisis, the Obama and Trump presidencies, through the COVID-19 pandemic."},
+ {t:"20th Century Turning Points in U.S. History", c:"U.S. History & Civics", m:"8 × 30 min", d:"The people and events that defined the American century, with rare archival footage and recordings."},
+ {t:"19th Century Turning Points in U.S. History", c:"U.S. History & Civics", m:"8 × 30 min", d:"America's transformation from a 16-state agricultural nation to an industrial power of 76 million."},
+ {t:"18th Century Turning Points in U.S. History", c:"U.S. History & Civics", m:"8 × 30 min", d:"Four powers competing for a continent — and the emergence of the American experiment in self-government."},
+ {t:"16th & 17th Century Turning Points in U.S. History", c:"U.S. History & Civics", m:"4 × 30 min", d:"The 200 formative years from Spanish conquistadors to twelve English colonies with ideals of self-governance."},
+ {t:"The Complete DVD History of U.S. Wars: 1700–2004", c:"U.S. History & Civics", m:"8 × 30 min", d:"Queen Anne's War to the Gulf War with animated maps and reenactments. Hosted by George Kennedy."},
+ {t:"A DVD History of the U.S. Constitution", c:"U.S. History & Civics", m:"8 × 30 min", d:"How constitutional principles protected Americans from tyranny and powered two centuries of achievement. Hosted by Jeff Fahey."},
+ {t:"Railroads in U.S. History (1830–2010)", c:"U.S. History & Civics", m:"4 × 30 min", d:"How railroads shaped American capitalism, from the first steam engines to the transcontinental line and beyond."},
+ // Achievement in America
+ {t:"A History of Black Achievement in America", c:"Achievement in America", m:"9 × 30 min", d:"Black Americans' defining role in the nation's growth, presented by James Avery — now with a ninth program on the Obama era."},
+ {t:"A History of Women's Achievement in America", c:"Achievement in America", m:"8 × 30 min", d:"The women who led fights to end slavery, expand education, and win their own equality. Presented by Donna Mills."},
+ {t:"A History of Hispanic Achievement in America", c:"Achievement in America", m:"8 × 30 min", d:"Hispanic contributions woven through the nation's history and folklore. Hosted by Patricia Lopez."},
+ {t:"A History of American Indian Achievement", c:"Achievement in America", m:"8 × 30 min", d:"Cultural achievement, survival, and little-known accomplishments, told by host Tyler Christopher."},
+ {t:"A History of Chinese Achievement in America", c:"Achievement in America", m:"8 × 30 min", d:"From the gold fields of California to the Information Age — 40+ stories of Chinese American achievers. Hosted by Archie Kao."},
+ {t:"A History of Jewish Achievement in America", c:"Achievement in America", m:"8 programs", d:"350 years of Jewish American history, from revolutionary patriots to digital-age entrepreneurs. Narrated by Mare Winningham."},
+ // Geography & Environment
+ {t:"Human Geography: Making Sense of Planet Earth", c:"Geography & Environment", m:"8 × 30 min", hd:1, d:"Dr. Alexander B. Murphy shows how seeing the world spatially is key to a planet of 10 billion people."},
+ {t:"Physical Geography: Making Sense of Planet Earth", c:"Geography & Environment", m:"8 × 30 min", hd:1, d:"How place and process combined to shape the planet's physical and cultural landscape."},
+ {t:"The Arctic's Changing Climate and Economics", c:"Geography & Environment", m:"28 min", hd:1, d:"Shrinking sea ice, dramatic warming, and the new economics of the far north — shot on location."},
+ {t:"Global Warming: The Rising Storm", c:"Geography & Environment", m:"2 × 57 min", hd:1, d:"Climate change explained, with scientists from USGS, NOAA, and UCAR. Narrated by Bradley Whitford."},
+ {t:"Global Warming: Science and Solutions", c:"Geography & Environment", m:"2 × 58 min", hd:1, d:"Humanity's ecological impact through history, and the solutions scientists champion. Narrated by Erick Avari."},
+ {t:"When the Water Tap Runs Dry", c:"Geography & Environment", m:"40 min", d:"Why water shortage is climate change's greatest impact — and a new vision for America's water infrastructure."},
+ {t:"Measuring the Earth's Temperature", c:"Geography & Environment", m:"29 min", d:"From weather balloons to 21st-century super stations — how raw data becomes forecasts and climate records."},
+ {t:"Glaciers", c:"Geography & Environment", m:"34 min", d:"1.8 million years of ice sheets, with cirques, fjords, eskers, and drumlins explained in detail."},
+ {t:"Glaciers and Ice Caps: The Melting", c:"Geography & Environment", m:"30 min", d:"Scientists in the Arctic and Antarctica show how the great ice sheets are disappearing — and what that means for oceans."},
+ {t:"Life After Oil: New Energy Alternatives", c:"Geography & Environment", m:"32 min", d:"Wind, fuel cells, hydrogen, ethanol, biomass, and solar — each weighed on its merits and drawbacks."},
+ {t:"America's National Monuments: The Historic South", c:"Geography & Environment", m:"4 × 40 min", hd:1, d:"Eleven monuments from prehistoric Louisiana ruins to Virgin Islands coral reefs, hosted by Jordan Murphy."},
+ {t:"America's National Monuments: Legacy of the Great Plains", c:"Geography & Environment", m:"4 × 30 min", hd:1, d:"Ten monuments of America's vast grasslands, presented by Bo Svenson."},
+ {t:"America's National Monuments: The Geologic West", c:"Geography & Environment", m:"4 × 38 min", hd:1, d:"The Pacific Northwest's eleven monuments — coastal tribes, Lewis and Clark, and the Oregon Trail."},
+ {t:"California", c:"Geography & Environment", m:"5 × 30 min", d:"The Golden State from first inhabitants to today's climate challenges, with re-creations and stunning footage."},
+ {t:"Pacific Northwest", c:"Geography & Environment", m:"3 × 30 min", d:"A region shaped by volcanism that became an agricultural paradise and a green-technology leader."},
+ // Core Sciences
+ {t:"Core Astronomy", c:"Core Sciences", m:"38 min", d:"Key figures and concepts from Galileo's heliocentrism to Newton's laws and Einstein's relativity."},
+ {t:"Core Physics", c:"Core Sciences", m:"2 × 35 min", d:"Matter, energy, forces, space, and time — from 1814 light studies to the discovery of quarks."},
+ {t:"Core Chemistry", c:"Core Sciences", m:"30 min", d:"Modern chemistry's development across six historical periods, from ancient practice to catalysts."},
+ {t:"Core Biology", c:"Core Sciences", m:"4 × 30 min", d:"Major turning points in plant and animal science, genetics, microbiology, and environmental science."},
+ {t:"Core Geology", c:"Core Sciences", m:"33 min", d:"Geological ideas from the 16th century to the present, and the scientists behind them."},
+ {t:"Core Meteorology", c:"Core Sciences", m:"3 × 30 min", d:"What meteorology is, how it works, and its daily impact — with chemists, physicists, and climatologists."},
+ // Streaming
+ {t:"The Ambrose Digital Extended Interview Streaming Collection", c:"Streaming Collection", m:"100+ programs", nw:1, d:"In-depth extended interviews with the experts behind Ambrose's award-winning series — obesity, neuroscience, agriculture, authors, and more."},
+];
+
+const cats = ["All", ...[...new Set(T.map(x=>x.c))]];
+let activeCat = "All", q = "";
+
+const chipsEl = document.getElementById('chips');
+cats.forEach(c=>{
+  const b=document.createElement('button');
+  b.className='chip'+(c==='All'?' active':'');
+  b.textContent=c;
+  b.onclick=()=>{activeCat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.textContent===c));render();};
+  chipsEl.appendChild(b);
+});
+
+document.getElementById('search').addEventListener('input',e=>{q=e.target.value.toLowerCase();render();});
+
+const PALETTES={"Music & Dance":["#3A2740","#B6433B"],"Technology & Business":["#1C3140","#2E6E8E"],"Science & Health":["#1E3A33","#3E8E6E"],"Careers":["#3A331E","#C7943A"],"Literature":["#2C2238","#7A5FA0"],"Film & Theater":["#301F1F","#A0524A"],"World History":["#33291C","#9C7A3C"],"U.S. History & Civics":["#1F2940","#4A66A0"],"Achievement in America":["#34203A","#8E4A8E"],"Geography & Environment":["#1C3328","#4A8E66"],"Core Sciences":["#222A3A","#5C7AA8"],"Streaming Collection":["#3A2A1C","#C7943A"]};
+
+function initials(t){return t.split(/\s+/).filter(w=>/^[A-Z0-9]/.test(w)).slice(0,2).map(w=>w[0]).join('');}
+
+function render(){
+  const el=document.getElementById('catalog');
+  const items=T.filter(x=>(activeCat==='All'||x.c===activeCat)&&(!q||(x.t+' '+x.c+' '+x.d).toLowerCase().includes(q)));
+  document.getElementById('count').textContent=items.length+' of '+T.length+' titles';
+  if(!items.length){el.innerHTML='<div class="empty"><strong>No titles match.</strong><br>Try a different search or category — or request a quote and we\'ll point you to the right series.</div>';return;}
+  el.innerHTML=items.map(x=>{
+    const [c1,c2]=PALETTES[x.c]||["#182138","#2A3651"];
+    const poster=x.img
+      ?`<img src="${x.img}" alt="" loading="lazy" onerror="this.remove()">`
+      :``;
+    return `<article class="card">
+      <div class="poster" style="background:linear-gradient(135deg,${c1},${c2})">
+        ${poster}<span class="initials">${initials(x.t)}</span>
+        <span class="badges-row">${x.nw?'<span class="pill new">New</span>':''}${x.hd?'<span class="pill hd">HD</span>':''}</span>
+      </div>
+      <div class="body">
+        <span class="tag">${x.c}</span>
+        <h3>${x.t}</h3>
+        <span class="meta">${x.m} · Closed captioned</span>
+        <p class="desc">${x.d}</p>
+        <div class="actions">
+          <button class="buy" onclick="showToast('This button will link to the Stripe Payment Link for: ${x.t.replace(/'/g,"\\'")}')">Buy</button>
+          <button class="quote" onclick="prefillQuote('${x.t.replace(/'/g,"\\'")}')">Request quote</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function prefillQuote(title){
+  const ta=document.getElementById('f-titles');
+  ta.value=ta.value?ta.value+'; '+title:title;
+  document.getElementById('quote').scrollIntoView({behavior:'smooth'});
+  showToast('Added to your quote request');
+}
+
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+render();
+</script>
+</body>
+</html>

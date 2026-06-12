@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ambrose Video — Documentary Series for Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1626;          /* screening-room navy */
+    --ink-2:#182138;
+    --ivory:#F6F1E7;
+    --ivory-dim:#CBC4B4;
+    --gold:#E8B85C;         /* projector tungsten */
+    --gold-deep:#C7943A;
+    --crimson:#B6433B;      /* series accent */
+    --line:rgba(246,241,231,.14);
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--ivory);
+    font-family:'Archivo',system-ui,sans-serif;
+    font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+  img{display:block;max-width:100%}
+
+  /* ---------- utility bar ---------- */
+  .utility{
+    display:flex;justify-content:flex-end;gap:1.5rem;
+    padding:.5rem 5vw;font-size:.8rem;letter-spacing:.04em;
+    color:var(--ivory-dim);border-bottom:1px solid var(--line);
+  }
+  .utility a:hover{color:var(--gold)}
+
+  /* ---------- nav ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(15,22,38,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1rem 5vw;gap:2rem;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:baseline;gap:.6rem}
+  .brand .name{
+    font-family:'Fraunces',serif;font-weight:700;font-size:1.45rem;
+    letter-spacing:.01em;
+  }
+  .brand .est{
+    font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold);
+  }
+  nav.primary{display:flex;gap:1.8rem;font-size:.9rem;font-weight:500}
+  nav.primary a{padding:.35rem 0;border-bottom:2px solid transparent}
+  nav.primary a:hover{border-bottom-color:var(--gold)}
+  .cta-nav{
+    background:var(--gold);color:var(--ink);font-weight:600;
+    padding:.55rem 1.1rem;border-radius:999px;font-size:.88rem;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .cta-nav:hover{background:#F2C977;transform:translateY(-1px)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:5.5rem 5vw 4rem;
+    background:
+      radial-gradient(ellipse 75% 60% at 50% -10%, rgba(232,184,92,.18), transparent 60%),
+      var(--ink);
+  }
+  .hero .eyebrow{
+    font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:1.1rem;
+  }
+  .hero h1{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(2.2rem,5.2vw,4rem);line-height:1.08;
+    max-width:17ch;letter-spacing:-.01em;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero p.lede{
+    margin-top:1.4rem;max-width:54ch;color:var(--ivory-dim);font-size:1.05rem;
+  }
+  .hero .actions{display:flex;gap:1rem;margin-top:2.2rem;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:.85rem 1.6rem;border-radius:999px;
+    font-weight:600;font-size:.95rem;transition:transform .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn.gold{background:var(--gold);color:var(--ink)}
+  .btn.ghost{border:1px solid var(--line);color:var(--ivory)}
+  .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ---------- filmstrip (signature) ---------- */
+  .filmstrip-wrap{margin-top:3.5rem;position:relative}
+  .filmstrip{
+    --hole: radial-gradient(circle, var(--ink) 3px, transparent 3.5px);
+    display:flex;gap:0;width:max-content;
+    background:#05070D;
+    padding:22px 0;
+    border-radius:6px;
+    animation:reel 48s linear infinite;
+  }
+  .filmstrip-wrap:hover .filmstrip{animation-play-state:paused}
+  @keyframes reel{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){
+    .filmstrip{animation:none}
+    .btn,.cta-nav,.card{transition:none!important}
+  }
+  .frame{
+    position:relative;width:300px;flex:0 0 auto;margin:0 7px;
+  }
+  .frame::before,.frame::after{
+    content:"";position:absolute;left:0;right:0;height:14px;
+    background-image:radial-gradient(circle, #05070D 4px, transparent 4.6px);
+    background-size:26px 14px;background-repeat:repeat-x;background-position:center;
+  }
+  .frame::before{top:-19px}
+  .frame::after{bottom:-19px}
+  .frame img{
+    width:100%;height:175px;object-fit:cover;border-radius:3px;
+    background:linear-gradient(135deg,var(--ink-2),#2A3651);
+  }
+  .frame .label{
+    position:absolute;inset:auto 0 0 0;
+    padding:.9rem .8rem .5rem;font-size:.78rem;font-weight:600;
+    background:linear-gradient(transparent, rgba(5,7,13,.85));
+    border-radius:0 0 3px 3px;line-height:1.3;
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:4.5rem 5vw}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:2.2rem}
+  .section-head h2{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(1.6rem,3vw,2.3rem);
+  }
+  .section-head .more{font-size:.88rem;color:var(--gold);font-weight:600}
+  .section-head .more:hover{text-decoration:underline}
+
+  /* ---------- catalog cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:1.6rem}
+  .card{
+    background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(232,184,92,.5)}
+  .card img{height:180px;width:100%;object-fit:cover;background:linear-gradient(135deg,#2A3651,var(--ink-2))}
+  .card .body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+  .card .tag{
+    font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--crimson);font-weight:700;
+  }
+  .card h3{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:600;line-height:1.3}
+  .card p{font-size:.88rem;color:var(--ivory-dim);flex:1}
+  .card .link{font-size:.85rem;font-weight:600;color:var(--gold)}
+  .card .link:hover{text-decoration:underline}
+
+  /* ---------- access / accessibility band ---------- */
+  .band{
+    background:var(--ivory);color:var(--ink);
+    border-radius:24px;margin:0 5vw;padding:3.2rem 4vw;
+  }
+  .band h2{font-family:'Fraunces',serif;font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:600;max-width:24ch}
+  .band p{max-width:60ch;margin-top:.8rem;color:#3D4252}
+  .badges{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+  .badge{
+    border:1.5px solid var(--ink);border-radius:999px;
+    padding:.45rem 1rem;font-size:.8rem;font-weight:600;letter-spacing:.03em;
+  }
+  .band .actions{margin-top:1.8rem;display:flex;gap:1rem;flex-wrap:wrap}
+  .btn.ink{background:var(--ink);color:var(--ivory)}
+  .btn.outline{border:1.5px solid var(--ink);color:var(--ink)}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:4.5rem;border-top:1px solid var(--line);
+    padding:3rem 5vw 2.2rem;display:grid;gap:2rem;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    font-size:.88rem;color:var(--ivory-dim);
+  }
+  footer h4{
+    font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:.9rem;
+  }
+  footer ul{list-style:none;display:grid;gap:.45rem}
+  footer a:hover{color:var(--gold)}
+  .fineprint{grid-column:1/-1;border-top:1px solid var(--line);padding-top:1.4rem;font-size:.78rem}
+
+  @media (max-width:680px){
+    nav.primary{display:none}
+    .utility{justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<div class="utility">
+  <a href="#">Customer log-in</a>
+  <a href="#">My cart</a>
+  <a href="#">Accessibility settings</a>
+</div>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <span class="name">Ambrose Video</span>
+      <span class="est">Publishing</span>
+    </a>
+    <nav class="primary" aria-label="Main">
+      <a href="screening-room.html">Screening Room</a>
+      <a href="#access">Institutional Access</a>
+      <a href="#about">About</a>
+      <a href="#contact">Support</a>
+    </nav>
+    <a class="cta-nav" href="screening-room.html">Browse the catalog</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <p class="eyebrow">Documentary series for higher education</p>
+    <h1>The screening room is open. <em>Take your seat.</em></h1>
+    <p class="lede">Award-winning documentary series on music, dance, history, and the arts — licensed for universities, libraries, and schools, with certified captioning and full WCAG 2.2 accessibility.</p>
+    <div class="actions">
+      <a class="btn gold" href="screening-room.html">Explore newest titles</a>
+      <a class="btn ghost" href="#access">Institutional licensing</a>
+    </div>
+
+    <!-- signature: the filmstrip -->
+    <div class="filmstrip-wrap" aria-label="Featured series filmstrip">
+      <div class="filmstrip">
+        <!-- set one -->
+        <div class="frame"><img src="https://www.ambrosevideo.com/images/mod_jm_articles_category/mod216/intro_r_270x180/EED.jpg" alt="The Genius of European Ethnic Dance in America"><span class="label">European Ethnic Dance in America</span></div>
+        <div class="frame"><img src="https://www.ambrosevideo.com/images/mod_jm_articles_category/mod216/intro_r_270x180/LAD.jpg" alt="The Genius of Latine Dance"><span class="label">The Genius of Latine Dance</span></div>
+        <div class="frame"><img src="https://www.ambrosevideo.com/images/mod_jm_articles_category/mod216/intro_r_270x180/AAD.jpg" alt="The Genius of African-American Dance"><span class="label">The Genius of African-American Dance</span></div>
+        <div class="frame"><img src="https://www.ambrosevideo.com/images/mod_jm_articles_category/mod216/intro_r_270x180/AAM.jpg" alt="The Genius of African-American Music"><span class="label">The Genius of African-American Music</span></div>
+        <!-- duplicate for seamless loop -->
+        <div class="frame" aria-hidden="true"><img src="https://www.ambrosevideo.com/images/mod_jm_articles_category/mod216/intro_r_270x180/EED.jpg" alt=""><span class="label">European Ethnic Dance in America</span></div>
+        <div class="frame" aria-hidden="true"><img src="https://www.ambrosevideo.com/images/mod_jm_articles_category/mod216/intro_r_270x180/LAD.jpg" alt=""><span class="label">The Genius of Latine Dance</span></div>
+        <div class="frame" aria-hidden="true"><img src="https://www.ambrosevideo.com/images/mod_jm_articles_category/mod216/intro_r_270x180/AAD.jpg" alt=""><span class="label">The Genius of African-American Dance</span></div>
+        <div class="frame" aria-hidden="true"><img src="https://www.ambrosevideo.com/images/mod_jm_articles_category/mod216/intro_r_270x180/AAM.jpg" alt=""><span class="label">The Genius of African-American Music</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="screening">
+    <div class="section-head">
+      <h2>Newest titles</h2>
+      <a class="more" href="screening-room.html">View the full Screening Room →</a>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <img src="https://www.ambrosevideo.com/images/mod_jm_articles_category/mod216/intro_r_270x180/EED.jpg" alt="">
+        <div class="body">
+          <span class="tag">5-part series</span>
+          <h3>The Genius of European Ethnic Dance in America</h3>
+          <p>How waltzes, polkas, Riverdance, and country-western shaped American culture — 400 years of evolution, fusion, and community.</p>
+          <a class="link" href="screening-room.html">Preview &amp; license →</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://www.ambrosevideo.com/images/mod_jm_articles_category/mod216/intro_r_270x180/LAD.jpg" alt="">
+        <div class="body">
+          <span class="tag">5-part series</span>
+          <h3>The Genius of Latine Dance</h3>
+          <p>From Salsa to Merengue: over 500 years of tradition, creativity, and the unstoppable rhythm of Latine dance.</p>
+          <a class="link" href="screening-room.html">Preview &amp; license →</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://www.ambrosevideo.com/images/mod_jm_articles_category/mod216/intro_r_270x180/AAD.jpg" alt="">
+        <div class="body">
+          <span class="tag">5-part series</span>
+          <h3>The Genius of African-American Dance</h3>
+          <p>The first telling of dance innovations of former enslaved people — Cakewalk, Charleston, Swing, Breakdancing, Afrofuturism.</p>
+          <a class="link" href="screening-room.html">Preview &amp; license →</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://www.ambrosevideo.com/images/mod_jm_articles_category/mod216/intro_r_270x180/AAM.jpg" alt="">
+        <div class="body">
+          <span class="tag">6-part series</span>
+          <h3>The Genius of African-American Music</h3>
+          <p>Struggle and triumph from spirituals and blues through jazz, soul, rap, and Afrofuturist musical genres.</p>
+          <a class="link" href="screening-room.html">Preview &amp; license →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="access" style="padding-top:.5rem">
+    <div class="band">
+      <h2>Built for institutions. Accessible to everyone.</h2>
+      <p>Every Ambrose title ships with certified closed captioning and meets WCAG 2.2 standards — ready for your LMS, your library portal, and your ADA compliance review. Institutional customers stream their licensed collections any time through Institutional Access.</p>
+      <div class="badges">
+        <span class="badge">WCAG 2.2</span>
+        <span class="badge">VPAT available</span>
+        <span class="badge">CC certified</span>
+        <span class="badge">ADA ready</span>
+      </div>
+      <div class="actions">
+        <a class="btn ink" href="#">View your licensed videos</a>
+        <a class="btn outline" href="#">Download catalog (PDF)</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div>
+    <h4>Ambrose Video</h4>
+    <ul>
+      <li><a href="#">Screening Room</a></li>
+      <li><a href="#">Institutional Access</a></li>
+      <li><a href="#">YouTube channel</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Policies</h4>
+    <ul>
+      <li><a href="#">Terms of service</a></li>
+      <li><a href="#">Permissions</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Privacy</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Support</h4>
+    <ul>
+      <li><a href="tel:+19132588597">(913) 258-8597</a></li>
+      <li><a href="mailto:customerservice@ambrosevideo.com">customerservice@ambrosevideo.com</a></li>
+      <li><a href="#">FAQ</a></li>
+    </ul>
+  </div>
+  <p class="fineprint">Ambrose Video Publishing © All rights reserved. All material protected by international copyright laws.</p>
+</footer>
+
+</body>
+</html>
